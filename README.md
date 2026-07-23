@@ -1,44 +1,29 @@
 # Voice AI Fintech Copilot
 
-Fintech sales and collections assistants have a narrow tolerance for error. A fluent chatbot can still invent balances, mishandle hardship or legal requests, or continue an automated flow when a case should move to a person.
+**A governed Vietnamese voice and text copilot for synthetic fintech sales, collections, and escalation conversations.**
 
-Voice AI Fintech Copilot is a synthetic-data demo of a governed assistant for those conversations. The repository keeps workflow in a deterministic orchestrator, retrieves facts through approved tools, applies guardrails before customer-facing output, and simulates Human Escalation for sensitive cases. Voice, policy retrieval, and LLM response generation are layered on top of that control plane rather than allowed to own business logic.
+This portfolio project demonstrates how to combine conversational AI with deterministic workflow control. The language model can help express an answer, but it does not own business state, customer facts, tool access, guardrails, or Human Escalation.
 
-## What the repository demonstrates
+> **Synthetic demo only.** This project does not provide financial, legal, lending, collections, or customer-support advice. It uses synthetic data and is not production-ready.
 
-| Capability | Status | Verified scope |
+## Public demo
+
+The hosted demo is designed for a Vercel frontend, FastAPI backend, and LiveKit Cloud voice transport. The final public URL is intentionally not hard-coded until deployment is finalized. See [Deployment](./docs/05_deployment.md) for the hosting topology and required configuration.
+
+## What this project demonstrates
+
+| Capability | Status | What is verifiable in this repository |
 | --- | --- | --- |
-| Conversation orchestrator | Implemented | `src/conversation/orchestrator.py` runs intent classification, risk detection, state transition checks, tool calls, memory updates, response generation, and output guardrails. |
-| State machine | Implemented | Deterministic sales, collections, summary, and escalation transitions are defined in the conversation state layer and enforced before responses are returned. |
-| Approved tool access | Implemented | Synthetic customer, offer, collection, policy, summary, and escalation data are retrieved through tool modules rather than directly by the LLM. |
-| Synthetic datasets | Implemented | The demo uses synthetic CSV and Markdown data only. No real customer data or banking integration is included. |
-| Guardrails | Implemented | Input risk checks, output validation, and safe fallback behavior are part of the orchestrated turn path. |
-| Human escalation | Simulated | The system creates structured escalation-ticket results and review traces. It does not contact a real support team. |
-| Evaluation runners | Implemented | The repository includes deterministic and voice-related evaluation runners plus checked-in synthetic outputs. |
-| Evaluation dashboard | Implemented | Streamlit pages render evaluation and human-review views for local inspection. |
-| Voice input and output | Implemented as demo adapters | STT/TTS wrappers and Streamlit/browser demo flows call the same governed text copilot. |
-| Streaming transcription | Prototype | Streaming STT and Streaming Conversation layers are present, but they are still prototype-grade and partially simulated. |
-| LiveKit browser room | Prototype | FastAPI session/token endpoints and a browser room exist for a synthetic public demo path. |
-| Policy retrieval | Optional | RAG is feature-flagged and can use local BM25 retrieval or an optional vector-store path. |
-| LLM response generation | Optional | LLM output is feature-flagged, schema-constrained, and falls back to templates on failure. |
-| Public demo deployment | Implemented for synthetic demo use | Frontend and backend entry points exist for Vercel/Render or Railway style deployment, with public-demo safety controls. |
-
-## Start here
-
-For most readers, the six documents below are the authoritative public path through the project.
-
-1. [01 Overview and Rationale](./docs/01_overview_and_rationale.md)
-2. [02 Architecture](./docs/02_architecture.md)
-3. [03 Usage](./docs/03_usage.md)
-4. [04 Evaluation](./docs/04_evaluation.md)
-5. [05 Deployment](./docs/05_deployment.md)
-6. [06 Limitations and Next Steps](./docs/06_limitations.md)
+| Governed text conversation | Implemented | Deterministic orchestration, state validation, approved tools, memory, guardrails, and fallback responses. |
+| Synthetic fintech data | Implemented | Customer, offer, collection, policy, and evaluation datasets under `data/`. |
+| Human Escalation | Simulated | Sensitive cases produce structured escalation results and review traces; no real support team is contacted. |
+| Vietnamese voice input/output | Implemented as demo adapters | STT and TTS wrappers feed the existing governed text copilot. |
+| Streaming Conversation | Prototype | Partial/final transcript handling and latency instrumentation exist; the media path is not production streaming. |
+| LiveKit browser room | Prototype | A synthetic browser voice-room path is available through the frontend and FastAPI backend. |
+| Policy RAG and LLM response generation | Optional | Feature-flagged helpers with structured context and safe template fallback. |
+| Evaluation | Implemented for synthetic scenarios | Deterministic, multi-turn, voice, streaming, LiveKit, and safety evaluation runners are included. |
 
 ## High-level architecture
-
-![Voice AI Fintech Copilot Demo Mode landing page](./docs/images/screenshots/landing-home-desktop.png)
-
-The public demo opens with synthetic-data disclosure, guided scenario cards, and a non-technical voice conversation entry point.
 
 ```mermaid
 flowchart TB
@@ -61,25 +46,120 @@ flowchart TB
     SyntheticDataset -.-> RAG
 ```
 
-Source asset: [high-level-architecture.mmd](./docs/images/diagrams/high-level-architecture.mmd)
+The main design decision is to keep workflow authority outside the model. The orchestrator validates state, approved tools provide facts, guardrails inspect the response, and sensitive cases can move to Human Escalation. Voice and optional model services sit around that control plane.
 
-The important architectural choice is simple: models help with language and optional retrieval, while the system keeps control of workflow, facts, safety checks, and escalation.
+Source: [high-level architecture Mermaid diagram](./docs/diagrams/high_level_architecture.mmd).
 
-## Where to explore
+## Product screenshots
 
-- Read [03 Usage](./docs/03_usage.md) for the quickest demo path.
-- Read [04 Evaluation](./docs/04_evaluation.md) for the strongest implementation evidence.
-- Read [05 Deployment](./docs/05_deployment.md) for the synthetic public-demo topology.
+The screenshots show the public synthetic demo rather than an operational fintech product.
 
-Public screenshots are checked in under `docs_public/images/screenshots/`. The strongest public evidence is the architecture documentation, captured demo surfaces, and checked-in synthetic evaluation outputs.
+![Demo Mode landing page with synthetic-data disclosure and scenario cards](./docs/images/screenshots/landing-home-desktop.png)
 
-Maintainer-oriented supplementary notes:
+*Demo Mode keeps the first interaction focused on choosing a safe, synthetic scenario.*
 
-- [diagram_inventory.md](./docs/diagram_inventory.md)
-- [documentation_qa_report.md](./docs/documentation_qa_report.md)
-- [screenshot_capture_plan.md](./docs/screenshot_capture_plan.md)
-- [screenshot_inventory.md](./docs/screenshot_inventory.md)
+![Active voice conversation with transcript and assistant response](./docs/images/screenshots/active-voice-conversation.png)
 
-## Boundary
+*A completed turn shows the transcript and response while technical details remain optional.*
 
-This is a synthetic technical demo. It does not provide financial advice, legal advice, lending decisions, collections action, or real customer support operations.
+![Human escalation response for a synthetic hardship case](./docs/images/screenshots/human-escalation-hardship.png)
+
+*Hardship is handled as a Human Escalation path instead of an unsupported repayment promise.*
+
+![Synthetic evaluation dashboard](./docs/images/screenshots/evaluation-dashboard.png)
+
+*The evaluation surface measures workflow and safety behavior in addition to response quality.*
+
+## Example workflow
+
+A typical Guided Demo sales conversation can run as several short turns:
+
+1. The user asks whether an offer is available.
+2. The assistant retrieves synthetic eligibility and offer details through approved tools.
+3. The user asks a follow-up question about rate or term; the system keeps the conversation context.
+4. The user expresses interest or asks for a summary; the state machine and guardrails still control the next step.
+
+Collections and sensitive scenarios follow the same governed path. A hardship statement, debt dispute, legal question, complaint, fraud claim, or explicit human request should produce a safe response and simulated Human Escalation rather than pressure or unsupported advice.
+
+## Evaluation highlights
+
+Evaluation is designed around correctness and safety, not only fluent wording. The repository includes checks for:
+
+- intent, state-transition, and approved-tool correctness
+- multi-turn memory and summary behavior
+- grounding and prohibited-response behavior
+- escalation and output-guardrail outcomes
+- STT/TTS behavior and voice latency
+- partial and final transcript handling in streaming prototypes
+
+Results and evaluation views use synthetic cases. Checked-in artifacts are useful evidence of the implemented harness, but they are not production benchmarks or broad human-quality studies. Start with [Evaluation](./docs/04_evaluation.md) and the synthetic files under `data/outputs/` when present.
+
+## Technical stack
+
+- Python, pytest, and Streamlit for the governed copilot, evaluation surfaces, and local demos
+- FastAPI for the synthetic browser-room backend
+- Next.js, React, and LiveKit Client for the browser voice-room frontend
+- LiveKit Cloud as the optional voice transport for the hosted demo path
+- OpenAI STT/TTS and optional LLM services through isolated adapters
+- Local BM25 policy retrieval, with an optional vector-store path
+- CSV and Markdown synthetic datasets for facts, policies, scenarios, and evaluation
+
+## Quick Start
+
+From the repository root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cd frontend/livekit-room && npm install && cd ../..
+cp .env.example .env
+```
+
+For the browser voice room, configure the required values in `.env`:
+
+```text
+OPENAI_API_KEY=...
+LIVEKIT_URL=...
+LIVEKIT_API_KEY=...
+LIVEKIT_API_SECRET=...
+```
+
+Then choose the surface you want to review:
+
+```bash
+make streamlit  # text chat, voice demo, evaluation, and review queue
+make backend    # FastAPI browser-room backend
+make frontend   # Next.js browser voice room
+make test       # pytest suite
+```
+
+`make dev` starts the local Docker Compose stack when Docker is available. See [Usage](./docs/03_usage.md) for the recommended test sequence and [Deployment](./docs/05_deployment.md) for hosted configuration. API keys and LiveKit credentials belong in environment variables only; never commit them.
+
+## Documentation
+
+- [Overview and rationale](./docs/01_overview_and_rationale.md)
+- [Architecture](./docs/02_architecture.md)
+- [Usage and manual test path](./docs/03_usage.md)
+- [Evaluation](./docs/04_evaluation.md)
+- [Deployment](./docs/05_deployment.md)
+- [Limitations and next steps](./docs/06_limitations.md)
+
+The [documentation index](./docs/README.md) contains the public supporting diagrams, screenshot inventory, and documentation QA notes.
+
+## Limitations
+
+This repository is a portfolio and research prototype. It does not include real customer data, banking or CRM integrations, production identity and authorization, regulated collections operations, legal advice, production-grade voice transport, or a real human-support handoff. Streaming, barge-in, LiveKit room, optional LLM/RAG, and open-source voice-provider paths have narrower evidence than the deterministic text control plane.
+
+## Roadmap
+
+Planned work is intentionally scoped around reliability and evidence:
+
+- improve streaming voice measurements across representative environments
+- strengthen hosted synthetic-demo hardening and observability
+- expand optional provider benchmarks without changing the governed control plane
+- evaluate production-oriented voice transport patterns such as LiveKit/WebRTC and OpenAI Realtime API when the prototype evidence justifies it
+
+## License
+
+Released under the [MIT License](./LICENSE). The demo remains synthetic and non-advisory regardless of license.
