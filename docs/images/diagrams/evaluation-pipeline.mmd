@@ -1,0 +1,38 @@
+flowchart LR
+    Scenario[Evaluation Scenario] --> Execution[Conversation Execution]
+    Execution --> Trace[Conversation Trace]
+    Trace --> Deterministic[Deterministic Evaluation]
+
+    Deterministic --> StateValidation[State Transition Validation]
+    Deterministic --> ToolValidation[Tool Calling Validation]
+    Deterministic --> GuardrailValidation[Guardrail Validation]
+    Deterministic --> EscalationValidation[Escalation Validation]
+    Deterministic --> GroundingValidation[Grounding Validation]
+
+    Trace --> Quality[Response Quality Review]
+    Quality --> Clarity[Clarity]
+    Quality --> Tone[Tone]
+    Quality --> Usefulness[Usefulness]
+    Quality --> BoundedBehavior[Bounded Response Behavior]
+
+    Trace --> VoiceMetrics[Voice and Latency Metrics]
+    VoiceMetrics --> TranscriptQuality[Transcript Quality]
+    VoiceMetrics --> PartialTranscript[Partial Transcript Handling]
+    VoiceMetrics --> TTSBehavior[TTS Behavior]
+    VoiceMetrics --> StreamingLatency[Streaming Responsiveness]
+
+    StateValidation --> Report[Evaluation Report]
+    ToolValidation --> Report
+    GuardrailValidation --> Report
+    EscalationValidation --> Report
+    GroundingValidation --> Report
+    Clarity --> Report
+    Tone --> Report
+    Usefulness --> Report
+    BoundedBehavior --> Report
+    TranscriptQuality --> Report
+    PartialTranscript --> Report
+    TTSBehavior --> Report
+    StreamingLatency --> Report
+
+    Report --> Dashboard[Dashboard / Summary]

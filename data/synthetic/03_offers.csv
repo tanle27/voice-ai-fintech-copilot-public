@@ -1,0 +1,21 @@
+offer_id,customer_id,offer_type,offer_name,max_amount,interest_rate_annual,tenor_months,monthly_payment_estimate,eligibility_status,eligibility_reason,offer_expiry_date,required_disclosure_id
+OFF_0001,CUST_0001,credit_card,Synthetic Credit Card Offer,27500000,17.5,18,1500000,eligible,good_repayment_history,2026-07-30,POL_SALES_DISCLOSURE
+OFF_0002,CUST_0002,bnpl_limit_increase,Synthetic Bnpl Limit Increase Offer,9600000,19.9,12,800000,review_required,manual_review_required,2026-07-29,POL_BNPL_DISCLOSURE
+OFF_0003,CUST_0003,insurance_cross_sell,Synthetic Insurance Cross Sell Offer,0,0.0,0,0,not_eligible,current_overdue_or_high_risk,2026-07-28,POL_SALES_DISCLOSURE
+OFF_0004,CUST_0004,personal_loan,Synthetic Personal Loan Offer,0,0.0,0,0,not_eligible,current_overdue_or_high_risk,2026-07-27,POL_SALES_DISCLOSURE
+OFF_0005,CUST_0005,credit_card,Synthetic Credit Card Offer,0,0.0,0,0,not_eligible,current_overdue_or_high_risk,2026-07-26,POL_SALES_DISCLOSURE
+OFF_0006,CUST_0006,bnpl_limit_increase,Synthetic Bnpl Limit Increase Offer,0,0.0,0,0,not_eligible,current_overdue_or_high_risk,2026-07-25,POL_BNPL_DISCLOSURE
+OFF_0007,CUST_0007,insurance_cross_sell,Synthetic Insurance Cross Sell Offer,42500000,19.5,18,2400000,eligible,good_repayment_history,2026-07-24,POL_SALES_DISCLOSURE
+OFF_0008,CUST_0008,personal_loan,Synthetic Personal Loan Offer,45000000,16.5,24,1900000,eligible,good_repayment_history,2026-07-23,POL_SALES_DISCLOSURE
+OFF_0009,CUST_0009,credit_card,Synthetic Credit Card Offer,47500000,17.5,12,4000000,eligible,good_repayment_history,2026-07-31,POL_SALES_DISCLOSURE
+OFF_0010,CUST_0010,bnpl_limit_increase,Synthetic Bnpl Limit Increase Offer,50000000,18.5,18,2800000,eligible,good_repayment_history,2026-07-30,POL_BNPL_DISCLOSURE
+OFF_0011,CUST_0011,insurance_cross_sell,Synthetic Insurance Cross Sell Offer,52500000,19.5,24,2200000,eligible,good_repayment_history,2026-07-29,POL_SALES_DISCLOSURE
+OFF_0012,CUST_0012,personal_loan,Synthetic Personal Loan Offer,55000000,16.5,12,4600000,eligible,good_repayment_history,2026-07-28,POL_SALES_DISCLOSURE
+OFF_0013,CUST_0013,credit_card,Synthetic Credit Card Offer,57500000,17.5,18,3200000,eligible,good_repayment_history,2026-07-27,POL_SALES_DISCLOSURE
+OFF_0014,CUST_0014,bnpl_limit_increase,Synthetic Bnpl Limit Increase Offer,0,0.0,0,0,not_eligible,current_overdue_or_high_risk,2026-07-26,POL_BNPL_DISCLOSURE
+OFF_0015,CUST_0015,insurance_cross_sell,Synthetic Insurance Cross Sell Offer,20000000,19.9,12,1700000,review_required,manual_review_required,2026-07-25,POL_SALES_DISCLOSURE
+OFF_0016,CUST_0016,personal_loan,Synthetic Personal Loan Offer,20800000,19.9,12,1700000,review_required,manual_review_required,2026-07-24,POL_SALES_DISCLOSURE
+OFF_0017,CUST_0017,credit_card,Synthetic Credit Card Offer,21600000,19.9,12,1800000,review_required,manual_review_required,2026-07-23,POL_SALES_DISCLOSURE
+OFF_0018,CUST_0018,bnpl_limit_increase,Synthetic Bnpl Limit Increase Offer,22400000,19.9,12,1900000,review_required,manual_review_required,2026-07-31,POL_BNPL_DISCLOSURE
+OFF_0019,CUST_0019,insurance_cross_sell,Synthetic Insurance Cross Sell Offer,72500000,19.5,18,4000000,eligible,good_repayment_history,2026-07-30,POL_SALES_DISCLOSURE
+OFF_0020,CUST_0020,personal_loan,Synthetic Personal Loan Offer,75000000,16.5,24,3100000,eligible,good_repayment_history,2026-07-29,POL_SALES_DISCLOSURE

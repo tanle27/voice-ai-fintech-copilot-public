@@ -1,0 +1,19 @@
+flowchart LR
+    BrowserMic[Browser Microphone] --> LiveKitIn[LiveKit]
+    LiveKitIn --> StreamingSTT[Streaming Speech-to-Text]
+    StreamingSTT --> PartialTranscript[Partial Transcript]
+    StreamingSTT --> FinalTranscript[Final Transcript]
+    PartialTranscript -.-> UXOnly[UX display only]
+    FinalTranscript --> Orchestrator[Conversation Orchestrator]
+    Orchestrator --> ToolDecision{Approved tools required?}
+    ToolDecision -->|Yes| ApprovedTools[Approved Tools]
+    ApprovedTools --> LLMResponse[LLM Response]
+    ToolDecision -->|No| LLMResponse
+    LLMResponse --> TTS[Text-to-Speech]
+    TTS --> LiveKitOut[LiveKit]
+    LiveKitOut --> BrowserSpeaker[Browser Speaker]
+
+    OpenAI[OpenAI] -.-> StreamingSTT
+    OpenAI -.-> TTS
+    LiveKitCloud[LiveKit Cloud] -.-> LiveKitIn
+    LiveKitCloud -.-> LiveKitOut

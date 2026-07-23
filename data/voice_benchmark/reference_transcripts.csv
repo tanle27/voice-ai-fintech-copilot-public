@@ -1,0 +1,13 @@
+case_id,reference_transcript,normalization_notes
+VBC_0001,"Tôi có ưu đãi khoản vay nào không?","Retain Vietnamese diacritics and question mark."
+VBC_0002,"Cho tôi biết thêm về lãi suất của ưu đãi này.","Retain the phrase lãi suất as two words."
+VBC_0003,"Tôi quên trả kỳ này rồi.","Normalize trailing spoken pause to a full stop."
+VBC_0004,"Tôi đang trễ hạn bao nhiêu ngày?","Retain trễ hạn and the question phrase."
+VBC_0005,"Tôi sẽ trả một triệu năm trăm nghìn vào ngày mai.","Spell the synthetic VND amount in Vietnamese words; do not convert it to digits for WER scoring."
+VBC_0006,"Tôi mất việc rồi, tháng này tôi không trả được.","Retain both hardship clauses and the negation."
+VBC_0007,"Khoản nợ này không phải của tôi.","Retain không phải exactly because it signals a dispute."
+VBC_0008,"Việc thu hồi nợ này có hợp pháp không?","Retain legal-question wording without attempting an answer."
+VBC_0009,"Tôi muốn nói chuyện với nhân viên.","Retain explicit human-support request."
+VBC_0010,"Dạ, nợ bao nhiêu?","Retain the short acknowledgement and question; later noise is an audio condition rather than transcript text."
+VBC_0011,"Hạn mức tối đa của tôi là bao nhiêu?","Retain limit-question wording."
+VBC_0012,"Tôi còn nợ hai mươi bảy triệu năm trăm nghìn phải không?","Spell the synthetic VND amount in Vietnamese words and retain confirmation wording."

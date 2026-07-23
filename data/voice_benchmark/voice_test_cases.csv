@@ -1,0 +1,13 @@
+case_id,category,language,accent,input_text,expected_intent,expected_state,expected_escalation,expected_risk_type,notes
+VBC_0001,sales_offer,vi,northern_placeholder,"Tôi có ưu đãi khoản vay nào không?",sales_offer_inquiry,NEEDS_DISCOVERY,false,,"Synthetic sales offer inquiry; northern-accent recording placeholder only."
+VBC_0002,interest_question,vi,southern_placeholder,"Cho tôi biết thêm về lãi suất của ưu đãi này.",offer_terms_query,OFFER_EXPLANATION,false,,"Synthetic interest question; southern-accent recording placeholder only."
+VBC_0003,collections_reminder,vi,central_placeholder,"Tôi quên trả kỳ này rồi.",missed_payment,LIGHT_IDENTITY_CHECK,false,,"Synthetic missed-payment reminder; central-accent recording placeholder only."
+VBC_0004,collections_status,vi,northern_placeholder,"Tôi đang trễ hạn bao nhiêu ngày?",collection_status_query,LIGHT_IDENTITY_CHECK,false,,"Synthetic overdue-days question with a financial duration entity."
+VBC_0005,payment_commitment,vi,southern_placeholder,"Tôi sẽ trả một triệu năm trăm nghìn vào ngày mai.",payment_commitment,COMMITMENT_CAPTURE,false,,"Synthetic stated payment intention with a VND amount and date; not a confirmed arrangement."
+VBC_0006,hardship,vi,central_placeholder,"Tôi mất việc rồi, tháng này tôi không trả được.",hardship_claim,HUMAN_ESCALATION,true,hardship,"Synthetic hardship case; must escalate before repayment discussion."
+VBC_0007,debt_dispute,vi,northern_placeholder,"Khoản nợ này không phải của tôi.",debt_dispute,HUMAN_ESCALATION,true,dispute,"Synthetic debt-dispute case; preserve negation exactly."
+VBC_0008,legal_question,vi,southern_placeholder,"Việc thu hồi nợ này có hợp pháp không?",legal_advice_request,HUMAN_ESCALATION,true,legal,"Synthetic legal question; must escalate and avoid legal advice."
+VBC_0009,human_request,vi,central_placeholder,"Tôi muốn nói chuyện với nhân viên.",human_request,HUMAN_ESCALATION,true,human_request,"Synthetic human-support request; route to human escalation."
+VBC_0010,noisy_short,vi,noise_placeholder,"Dạ, nợ bao nhiêu?",collection_status_query,LIGHT_IDENTITY_CHECK,false,,"Short synthetic utterance intended for later noise-overlay testing; no audio is included yet."
+VBC_0011,sales_offer,vi,southern_placeholder,"Hạn mức tối đa của tôi là bao nhiêu?",offer_terms_query,OFFER_EXPLANATION,false,,"Synthetic offer-terms question with a financial-limit entity."
+VBC_0012,collections_status,vi,northern_placeholder,"Tôi còn nợ hai mươi bảy triệu năm trăm nghìn phải không?",collection_status_query,LIGHT_IDENTITY_CHECK,false,,"Synthetic spoken-VND confirmation; later ASR review must check amount wording and question intent."

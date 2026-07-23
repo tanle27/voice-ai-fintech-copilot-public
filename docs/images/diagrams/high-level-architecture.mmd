@@ -1,0 +1,18 @@
+flowchart TB
+    Browser[Browser] --> Frontend[Frontend]
+    Frontend --> StreamingVoice[Streaming Voice Layer]
+    StreamingVoice --> Orchestrator[Conversation Orchestrator]
+    Orchestrator --> Intent[Intent Classification]
+    Intent --> StateMachine[State Machine]
+    StateMachine --> ToolCalling[Tool Calling]
+    ToolCalling --> RAG[RAG]
+    RAG --> Guardrails[Guardrails]
+    Guardrails --> LLM[LLM]
+    LLM --> TTS[TTS]
+    TTS --> FrontendAudio[Frontend Audio]
+
+    LiveKit[LiveKit] -.-> StreamingVoice
+    OpenAI[OpenAI] -.-> LLM
+    OpenAI -.-> TTS
+    SyntheticDataset[Synthetic Dataset] -.-> ToolCalling
+    SyntheticDataset -.-> RAG

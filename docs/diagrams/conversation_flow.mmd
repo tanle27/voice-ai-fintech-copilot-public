@@ -1,0 +1,20 @@
+flowchart TB
+    UserInput[User input] --> Frontend[Frontend]
+    Frontend --> Orchestrator[Conversation Orchestrator]
+    Orchestrator --> IntentRisk[Intent and risk detection]
+    IntentRisk --> RiskDecision{Risk or escalation condition detected?}
+
+    RiskDecision -->|Yes| HumanEscalation[Human Escalation]
+    RiskDecision -->|No| ToolCall[Tool call]
+    ToolCall --> StructuredResult[Structured result]
+    StructuredResult --> PolicyDecision{Policy retrieval enabled and needed?}
+    PolicyDecision -->|Yes| PolicyRetrieval[Optional policy retrieval]
+    PolicyDecision -->|No| StateValidation[State validation]
+    PolicyRetrieval --> StateValidation[State validation]
+    StateValidation --> ResponseGeneration[Response generation]
+    ResponseGeneration --> OutputGuardrails[Output guardrails]
+    OutputGuardrails --> TextResponse[Text response]
+    TextResponse --> VoiceDecision{Voice mode?}
+    VoiceDecision -->|Yes| TTS[TTS]
+    TTS --> User[User]
+    VoiceDecision -->|No| User

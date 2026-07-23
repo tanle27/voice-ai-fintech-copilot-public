@@ -1,0 +1,30 @@
+# Optional v1.1 open-source voice benchmark dependencies.
+#
+# Do not install this file for the default v1.1 API voice path. The main
+# requirements.txt intentionally remains the lightweight application runtime.
+# Install only in a separate benchmark virtual environment after selecting a
+# candidate adapter and its pinned model version.
+
+# PhoWhisper-style Hugging Face ASR experiments.
+transformers
+torch
+torchaudio
+accelerate
+sentencepiece
+soundfile
+librosa
+
+# Faster-Whisper ASR experiments.
+faster-whisper
+
+# OmniVoice TTS experiments. Install only in a fresh, dedicated OSS TTS
+# environment after confirming a compatible PyTorch build for the target device.
+# The model and its tokenizer must be cached explicitly; the benchmark adapter
+# does not download model weights during application startup or tests.
+omnivoice
+
+# Model-specific speech-native candidates intentionally are not listed here.
+# Install Fish Speech, VietTTS/viXTTS, Mini-Omni,
+# InteractiveOmni, or MiniMind-O from their pinned upstream environment or
+# lockfile. They may require incompatible Python, PyTorch, CUDA, codec, or
+# model-weight dependencies.

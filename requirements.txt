@@ -1,0 +1,12 @@
+streamlit
+fastapi
+uvicorn
+httpx
+pandas
+numpy
+pydantic
+python-dotenv
+pytest
+openai
+chromadb
+tiktoken

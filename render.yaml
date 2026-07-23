@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: voice-ai-fintech-copilot-backend
+    env: python
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn src.livekit_backend.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: DEMO_SESSION_TTL_SECONDS
+        sync: false
+      - key: DEMO_RATE_LIMIT_REQUESTS
+        sync: false
+      - key: DEMO_RATE_LIMIT_WINDOW_SECONDS
+        sync: false
+
+  - type: worker
+    name: voice-ai-fintech-copilot-worker
+    env: python
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: WORKER_MODE=idle python -m src.livekit_backend.worker_app
+    envVars:
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: WORKER_MODE
+        value: idle

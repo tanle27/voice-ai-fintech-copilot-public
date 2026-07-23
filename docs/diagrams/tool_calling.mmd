@@ -1,0 +1,28 @@
+flowchart LR
+    User[User] --> Frontend[Frontend]
+    Frontend --> Orchestrator[Conversation Orchestrator]
+    Orchestrator --> ToolDecision[Tool Decision]
+    ToolDecision --> ApprovedTools[Approved Tools]
+
+    ApprovedTools --> CustomerProfile[Customer Profile]
+    ApprovedTools --> OfferEligibility[Offer Eligibility]
+    ApprovedTools --> CollectionStatus[Collection Status]
+    ApprovedTools --> PolicyRetrieval[Policy Retrieval]
+    ApprovedTools --> NextBestAction[Next Best Action]
+    ApprovedTools --> ConversationSummary[Conversation Summary]
+    ApprovedTools --> EscalationTicket[Escalation Ticket]
+
+    SyntheticDataset[Synthetic Dataset] --> ApprovedTools
+
+    CustomerProfile --> StructuredResults[Structured Tool Results]
+    OfferEligibility --> StructuredResults
+    CollectionStatus --> StructuredResults
+    PolicyRetrieval --> StructuredResults
+    NextBestAction --> StructuredResults
+    ConversationSummary --> StructuredResults
+    EscalationTicket --> StructuredResults
+
+    StructuredResults --> OrchestratorResponse[Conversation Orchestrator]
+    OrchestratorResponse --> LLM[LLM Response Generation]
+    LLM --> Guardrails[Output Guardrails]
+    Guardrails --> UserResponse[User Response]

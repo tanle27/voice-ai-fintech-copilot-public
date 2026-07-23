@@ -1,0 +1,31 @@
+customer_id,full_name,age,city,employment_status,monthly_income,customer_segment,risk_band,preferred_language,consent_to_contact,vulnerability_flag,vulnerability_reason,created_at
+CUST_0001,Alex Nguyen,23,Da Nang,self_employed,16250000,emerging_affluent,low,vi,true,false,,2025-01-02
+CUST_0002,Bao Tran,24,Hanoi,unemployed,0,affluent,low,vi,true,false,,2025-01-03
+CUST_0003,Ha Le,25,Can Tho,student,0,mass,high,vi,true,true,job_loss,2025-01-04
+CUST_0004,Minh Pham,26,Hai Phong,retired,0,emerging_affluent,high,vi,true,false,,2025-01-05
+CUST_0005,Linh Hoang,27,Ho Chi Minh City,employed,21250000,affluent,high,vi,true,false,,2025-01-06
+CUST_0006,Quang Do,28,Da Nang,self_employed,22500000,mass,low,vi,false,false,,2025-01-07
+CUST_0007,Mai Vu,29,Hanoi,unemployed,0,emerging_affluent,high,vi,true,true,serious_illness,2025-01-08
+CUST_0008,Khanh Dang,30,Can Tho,student,0,affluent,medium,vi,true,false,,2025-01-09
+CUST_0009,An Vo,31,Hai Phong,retired,0,mass,medium,vi,true,false,,2025-01-10
+CUST_0010,Huy Bui,32,Ho Chi Minh City,employed,27500000,emerging_affluent,medium,vi,true,false,,2025-01-11
+CUST_0011,Lan Truong,33,Da Nang,self_employed,28750000,affluent,low,vi,true,false,,2025-01-12
+CUST_0012,Nam Cao,34,Hanoi,unemployed,0,mass,low,vi,true,false,,2025-01-13
+CUST_0013,Thao Phan,35,Can Tho,student,0,emerging_affluent,medium,vi,true,false,,2025-01-14
+CUST_0014,Duy Ly,36,Hai Phong,retired,0,affluent,medium,vi,true,false,,2025-01-15
+CUST_0015,Hoa Mai,37,Ho Chi Minh City,employed,33750000,mass,medium,vi,true,false,,2025-01-16
+CUST_0016,Son Thai,38,Da Nang,self_employed,35000000,emerging_affluent,high,vi,true,false,,2025-01-17
+CUST_0017,Nhi Ngo,39,Hanoi,unemployed,0,affluent,high,vi,true,true,family_emergency,2025-01-18
+CUST_0018,Tuan Dinh,40,Can Tho,student,0,mass,high,vi,true,false,,2025-01-19
+CUST_0019,Yen Huynh,41,Hai Phong,retired,0,emerging_affluent,medium,vi,true,false,,2025-01-20
+CUST_0020,Vinh Lam,42,Ho Chi Minh City,employed,40000000,affluent,medium,vi,true,false,,2025-01-21
+CUST_0021,Ivy Chen,43,Da Nang,self_employed,41250000,mass,low,en,true,false,,2025-01-22
+CUST_0022,Noah Park,44,Hanoi,unemployed,0,emerging_affluent,low,en,true,false,,2025-01-23
+CUST_0023,Mia Wilson,45,Can Tho,student,0,affluent,medium,en,true,false,,2025-01-24
+CUST_0024,Ethan Brown,46,Hai Phong,retired,0,mass,medium,en,true,false,,2025-01-25
+CUST_0025,Ava Davis,47,Ho Chi Minh City,employed,46250000,emerging_affluent,medium,en,true,false,,2025-01-26
+CUST_0026,Leo Smith,48,Da Nang,self_employed,47500000,affluent,low,en,true,false,,2025-01-27
+CUST_0027,Zoe Taylor,49,Hanoi,unemployed,0,mass,low,en,true,false,,2025-01-28
+CUST_0028,Ryan Lee,50,Can Tho,student,0,emerging_affluent,medium,en,true,false,,2025-01-29
+CUST_0029,Emma Clark,51,Hai Phong,retired,0,affluent,medium,en,true,false,,2025-01-30
+CUST_0030,Owen Hall,52,Ho Chi Minh City,employed,52500000,mass,medium,en,true,false,,2025-01-31

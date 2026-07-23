@@ -1,0 +1,10 @@
+flowchart LR
+    Browser[Browser] --> Frontend[Vercel Frontend]
+    Frontend --> Backend[FastAPI Backend]
+
+    Backend -.-> OpenAI[OpenAI]
+    Backend -.-> LiveKitCloud[LiveKit Cloud]
+    Backend -.-> SyntheticDataset[Synthetic Dataset]
+
+    Backend -.-> Worker[Background Worker]
+    Backend -.-> Evaluation[Evaluation Runner]

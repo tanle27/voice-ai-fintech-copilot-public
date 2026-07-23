@@ -1,0 +1,26 @@
+flowchart TB
+    UserInput[User Input] --> IntentDetection[Intent Detection]
+    IntentDetection --> RiskDetection[Risk Detection]
+    RiskDetection --> RiskDecision{Risk or escalation condition detected?}
+
+    RiskDecision -->|Yes| HumanEscalation[Human Escalation]
+    RiskDecision -->|No| Orchestrator[Conversation Orchestrator]
+    Orchestrator --> ToolExecution[Tool Execution (if required)]
+    ToolExecution --> LLMCandidate[LLM Candidate Response]
+    LLMCandidate --> OutputGuardrails[Output Guardrails]
+    OutputGuardrails --> SafeDecision{Safe?}
+
+    SafeDecision -->|Yes| UserResponse[User Response]
+    SafeDecision -->|No| HumanEscalation
+
+    Triggers[Possible escalation triggers:
+- Hardship
+- Complaint
+- Fraud claim
+- Identity uncertainty
+- Legal request
+- Unsupported financial promise
+- Explicit human request
+- Sensitive collection scenario]
+
+    Triggers -.-> HumanEscalation
