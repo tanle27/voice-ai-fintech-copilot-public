@@ -1,29 +1,68 @@
 # Contributing
 
-This repository is a public portfolio demo of a synthetic Voice AI Fintech Copilot. Contributions should preserve the project boundary: no real customer data, no real banking actions, and no financial or legal advice.
+Thank you for taking a look at Voice AI Fintech Copilot. This is a public portfolio project, not a large community open-source program, so contributions should stay focused, small, and easy to review.
 
-## Local setup
+The most important project boundary is simple: use synthetic data only. Do not add real customer data, real account identifiers, real banking integrations, or financial or legal advice.
 
-1. Create a Python virtual environment.
-2. Install `requirements.txt`.
-3. Install frontend dependencies in `frontend/livekit-room/`.
-4. Copy `.env.example` to `.env` locally and fill only your own local credentials.
-5. Run the tests before opening a pull request.
+## Local Setup
 
-## Contribution rules
+1. Create and activate a Python virtual environment.
+2. Install the Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+3. Install the browser demo dependencies:
+
+```bash
+cd frontend/livekit-room
+npm install
+```
+
+4. Copy `.env.example` to `.env` for local testing. Use only your own local API keys and never commit `.env`.
+
+5. Start the surfaces you need:
+
+```bash
+make streamlit
+make backend
+make frontend
+```
+
+`make dev` starts the local Docker Compose stack when Docker is available.
+
+## Branch and Pull Request Expectations
+
+- Use a short, descriptive branch name such as `docs/readme-polish` or `fix/evaluation-table`.
+- Keep pull requests focused on one change area.
+- Explain what changed, why it changed, and how it was tested.
+- Include screenshots for visible UI changes.
+- Update public documentation when setup, behavior, screenshots, diagrams, or evaluation evidence changes.
+- Do not include generated outputs, model caches, vector stores, local logs, or large audio/model files unless they are intentionally small public fixtures.
+
+## Safety Rules
 
 - Use synthetic data only.
-- Do not commit secrets, tokens, API keys, customer identifiers, generated model files, vector stores, or runtime outputs.
-- Keep guardrails, state validation, and escalation checks explicit.
-- Keep paid API calls mocked in tests unless a test is explicitly marked as a local manual check.
-- Update public documentation when behavior or setup changes.
+- Do not commit secrets, tokens, API keys, customer identifiers, payment details, phone numbers, national IDs, or private logs.
+- Do not weaken state validation, approved tool access, guardrails, or Human Escalation behavior.
+- Keep paid API calls mocked in automated tests unless a test is clearly documented as a local manual check.
+- Keep the project positioned as a prototype and portfolio demo, not as production banking software.
 
-## Validation
+## Testing
 
-Recommended checks:
+Run the relevant checks before opening a pull request:
 
 ```bash
 make test
+```
+
+For frontend-only changes:
+
+```bash
 cd frontend/livekit-room
 npm run test
+npm run build
 ```
+
+If a command cannot run in your environment because optional credentials or services are missing, mention that clearly in the pull request.
