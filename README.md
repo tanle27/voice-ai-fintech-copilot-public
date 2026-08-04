@@ -1,5 +1,7 @@
 # Voice AI Fintech Copilot
 
+[![CI](https://github.com/tanle/voice-ai-fintech-copilot-public/actions/workflows/ci.yml/badge.svg)](https://github.com/tanle/voice-ai-fintech-copilot-public/actions/workflows/ci.yml)
+
 **A governed Vietnamese voice and text copilot for synthetic fintech sales, collections, and escalation conversations.**
 
 This portfolio project demonstrates how to combine conversational AI with deterministic workflow control. The language model can help express an answer, but it does not own business state, customer facts, tool access, guardrails, or Human Escalation.
@@ -135,6 +137,22 @@ make test       # pytest suite
 ```
 
 `make dev` starts the local Docker Compose stack when Docker is available. See [Usage](./docs/03_usage.md) for the recommended test sequence and [Deployment](./docs/05_deployment.md) for hosted configuration. API keys and LiveKit credentials belong in environment variables only; never commit them.
+
+## CI and Local Checks
+
+GitHub Actions runs deterministic checks that do not require microphone access, LiveKit credentials, OpenAI credentials, or paid API calls.
+
+The local equivalent commands are:
+
+```bash
+USE_LLM=false USE_RAG=false USE_VOICE=false USE_AGENTS=false python -m pytest
+cd frontend/livekit-room
+npm ci
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000 npm run test
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000 npm run build
+```
+
+The current frontend `test` script is configured as a build check. Screenshot capture and live microphone/LiveKit checks are manual review tasks, not CI requirements.
 
 ## Documentation
 

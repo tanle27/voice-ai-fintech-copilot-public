@@ -27,6 +27,7 @@ EXPECTED_COUNTS = {
     "llm_rag_evaluation_cases": 8,
     "agent_evaluation_cases": 8,
     "voice_evaluation_cases": 8,
+    "streaming_conversation_cases": 15,
 }
 
 
@@ -49,6 +50,7 @@ def test_generate_synthetic_data_creates_expected_files_and_counts(tmp_path: Pat
     assert row_counts["12_llm_rag_evaluation_cases.csv"] == 8
     assert row_counts["13_agent_evaluation_cases.csv"] == 8
     assert row_counts["14_voice_evaluation_cases.csv"] == 8
+    assert row_counts["14_streaming_conversation_cases.csv"] == 15
 
     for filename in expected_files:
         assert (tmp_path / filename).exists()
